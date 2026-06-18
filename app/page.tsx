@@ -24,11 +24,26 @@ function getDeviceId(): string {
 
 function speak(text: string, lang: Lang) {
   if (typeof window === 'undefined' || !window.speechSynthesis) return
-  const u = new SpeechSynthesisUtterance(text)
-  u.lang = lang === 'fr' ? 'fr-FR' : 'en-US'
-  u.rate = 0.85
-  window.speechSynthesis.cancel()
-  setTimeout(() => window.speechSynthesis.speak(u), 150)
+  const targetLang = lang === 'fr' ? 'fr' : 'en'
+  const doSpeak = () => {
+    const u = new SpeechSynthesisUtterance(text)
+    const voices = window.speechSynthesis.getVoices()
+    const match = voices.find(v => v.lang.toLowerCase().startsWith(targetLang))
+    if (match) u.voice = match
+    u.lang = lang === 'fr' ? 'fr-FR' : 'en-US'
+    u.rate = 0.85
+    window.speechSynthesis.cancel()
+    setTimeout(() => window.speechSynthesis.speak(u), 150)
+  }
+  const voices = window.speechSynthesis.getVoices()
+  if (voices.length === 0) {
+    window.speechSynthesis.onvoiceschanged = () => {
+      window.speechSynthesis.onvoiceschanged = null
+      doSpeak()
+    }
+  } else {
+    doSpeak()
+  }
 }
 
 const ACCENT: Record<Lang, string> = { fr: '#185ea5', en: '#d84315' }
@@ -191,7 +206,7 @@ export default function App() {
             onClick={switchLang}
             style={{ fontSize: 13, padding: '5px 12px', border: '1px solid #ddd', borderRadius: 20, background: '#f5f5f0', color: '#444', fontWeight: 600 }}
           >
-            {lang === 'fr' ? 'US Switch EN' : 'FR Switch FR'}
+            {lang === 'fr' ? '🇬🇧 Switch EN' : '🇫🇷 Switch FR'}
           </button>
         </div>
         <p style={{ fontSize: 13, color: '#999' }}>
