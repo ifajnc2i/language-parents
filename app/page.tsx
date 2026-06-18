@@ -25,7 +25,7 @@ function getDeviceId(): string {
 function speak(text: string, lang: Lang) {
   if (typeof window === 'undefined' || !window.speechSynthesis) return
   const u = new SpeechSynthesisUtterance(text)
-  u.lang = lang === 'fr' ? 'fr-FR' : 'en-GB'
+  u.lang = lang === 'fr' ? 'fr-FR' : 'en-US'
   u.rate = 0.85
   window.speechSynthesis.cancel()
   setTimeout(() => window.speechSynthesis.speak(u), 150)
