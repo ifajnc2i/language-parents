@@ -191,7 +191,7 @@ export default function App() {
             onClick={switchLang}
             style={{ fontSize: 13, padding: '5px 12px', border: '1px solid #ddd', borderRadius: 20, background: '#f5f5f0', color: '#444', fontWeight: 600 }}
           >
-            {lang === 'fr' ? '🇬🇧 Switch EN' : '🇫🇷 Switch FR'}
+            {lang === 'fr' ? 'US Switch EN' : 'FR Switch FR'}
           </button>
         </div>
         <p style={{ fontSize: 13, color: '#999' }}>
